@@ -1,84 +1,48 @@
 # Calc
 
-A personal calculator application built with Expo and React Native.
+A small, minimal calculator for Android, built with Expo and React Native.
 
 ## Features
 
-- Minimal monochrome interface.
-- Dark and light themes.
-- Automatic device theme detection on first launch.
-- Persistent theme preference using AsyncStorage.
-- Orange accent color.
-- Custom Comic typography.
+- Addition, subtraction, multiplication and division
+- Percentages (`200 + 10%` = `220`)
+- Brackets: tap `( )` to open, hold it to close
+- Live result preview while you type
+- Dark theme with soft pastel colours
+- Comic-style typography
+- Settings page with a link to the source code
 
 ## Requirements
 
-- Node.js (LTS)
-- bun
-- Expo account
-- EAS CLI
+- [Node.js](https://nodejs.org) (LTS)
+- [Bun](https://bun.sh)
 
-## Getting Started
-
-Clone the repository:
+## Getting started
 
 ```bash
 git clone https://github.com/anshraj8996/calc.git
 cd calc
-```
-
-Install dependencies:
-
-```bash
 bun install
+bun run start
 ```
 
-Start the development server:
+Then open the app on an Android emulator, or on your phone with a compatible version of Expo Go.
+
+## Build your own APK
+
+You need a free [Expo account](https://expo.dev).
 
 ```bash
-bunx expo start
-```
-
-## Building with EAS
-
-You can build your own application using your Expo account.
-
-### 1. Install EAS CLI
-
-```bash
-npm install -g eas-cli
-```
-
-### 2. Sign in to Expo
-
-```bash
+bun add -g eas-cli
 eas login
-```
-
-### 3. Configure your project
-
-```bash
 eas build:configure
+eas build --platform android --profile preview
 ```
 
-This connects the project to your Expo account and configures EAS.
+When the build finishes, open the link EAS gives you and install the APK.
 
-### 4. Build Android
-
-```bash
-eas build --platform android
-```
-
-### Build iOS
-
-```bash
-eas build --platform ios
-```
-
-Follow the prompts and wait for EAS to finish building your application.
+> **Forking this project?** Remove `owner` and `extra.eas.projectId` from `app.json` (if present) before running `eas build:configure`, so the project links to your account.
 
 ## License
 
-This project **Calc** is licensed under **Apache License 2.0**.
-
-See the [LICENSE](./LICENSE) file for full license text.
+Calc is licensed under the **Apache License 2.0**. See [LICENSE](./LICENSE) for the full text.
